@@ -1,0 +1,17 @@
+.escape-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.escape-btn {
+  padding: 1rem 2.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}

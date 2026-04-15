@@ -1,0 +1,38 @@
+@keyframes spin-forever {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.complexity-meter {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--cream);
+  border-radius: 8px;
+}
+
+.meter-icon {
+  font-size: 2.5rem;
+  display: inline-block;
+  animation: spin-forever 1.2s linear infinite;
+}
+
+.meter-score {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.meter-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.meter-description {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-style: italic;
+}

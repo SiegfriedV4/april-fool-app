@@ -1,0 +1,29 @@
+<div class="temperature-dial">
+  <label class="dial-label">
+    Target Temperature
+    <span class="temp-value">{{ temperatureCelsius() }}°C</span>
+  </label>
+  <input
+    type="range"
+    min="40"
+    max="100"
+    step="1"
+    class="dial-slider"
+    [value]="temperatureCelsius()"
+    (input)="onSliderInput($event)"
+  />
+  <div class="temp-hints">
+    <span>40°C (mild)</span>
+    <span>70°C (ideal)</span>
+    <span>100°C (lava)</span>
+  </div>
+  <p class="temp-warning">
+    @if (temperatureCelsius() > 90) {
+      ⚠️ That's basically boiling. Bold choice.
+    } @else if (temperatureCelsius() < 50) {
+      🧊 You sure? That's barely warm.
+    } @else {
+      ✅ Reasonable. For now.
+    }
+  </p>
+</div>

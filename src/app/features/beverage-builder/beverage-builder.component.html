@@ -1,0 +1,150 @@
+<!-- BeverageBuilderComponent template
+     Demonstrates: @if, @for, @switch, @let, @defer, @placeholder, @loading, @empty -->
+
+<div class="builder-page">
+
+  <header class="builder-header">
+    <h1 class="builder-title">☕ The Perfectly Pretentious Beverage Builder</h1>
+    <p class="builder-subtitle">Craft your hyper-specific hot beverage below. We take this very seriously.</p>
+
+    <!-- @if: shows the prank error message from the guard query param -->
+    @if (errorMessage()) {
+      <div class="error-banner">
+        ❌ {{ errorMessage() }}
+      </div>
+    }
+  </header>
+
+  <form [formGroup]="beverageOrderForm" (ngSubmit)="onSubmitOrder()" class="builder-form" autocomplete="off">
+
+    <!-- ── STEP 1: Name your beverage ───────────────────────────────────── -->
+    <section class="form-section">
+      <h2 class="section-title">1. Name Your Creation</h2>
+      <input
+        type="text"
+        formControlName="beverageName"
+        class="text-input"
+        placeholder="e.g. The Existential Oat Crisis"
+        maxlength="60"
+      />
+      @if (beverageOrderForm.get('beverageName')?.invalid && beverageOrderForm.get('beverageName')?.touched) {
+        <p class="field-error">Your beverage deserves a name (min 3 characters). It has feelings.</p>
+      }
+    </section>
+
+    <!-- ── STEP 2: Select ingredients ───────────────────────────────────── -->
+    <section class="form-section">
+      <h2 class="section-title">2. Choose Your Ingredients</h2>
+      <p class="section-hint">Select at least 3. Names may change — that's normal. Probably.</p>
+
+      <div class="ingredient-grid">
+        @for (availableIngredient of beverageService.allAvailableIngredients; track availableIngredient.id) {
+          <app-ingredient-selector
+            [ingredient]="availableIngredient"
+            [isCurrentlySelected]="isIngredientSelected(availableIngredient.id)"
+            (removed)="onIngredientRemoved($event)"
+          />
+        }
+      </div>
+
+      <!-- @let: declare a template-local variable -->
+      @let selectedCount = beverageService.selectedIngredients().length;
+
+      <div class="selection-summary">
+        @if (selectedCount === 0) {
+          <p class="summary-text empty">No ingredients selected. The void awaits.</p>
+        } @else {
+          <p class="summary-text">
+            {{ selectedCount }} ingredient{{ selectedCount === 1 ? '' : 's' }} selected
+            (may reorder themselves at any moment)
+          </p>
+        }
+      </div>
+
+      <!-- @for with @empty block on the selected list -->
+      <div class="selected-chips">
+        @for (selectedIngredient of beverageService.selectedIngredients(); track selectedIngredient.id) {
+          <span class="chip">{{ selectedIngredient.emoji }} {{ selectedIngredient.name }}</span>
+        } @empty {
+          <span class="chip-empty">Your cup is tragically empty.</span>
+        }
+      </div>
+    </section>
+
+    <!-- ── STEP 3: Temperature ───────────────────────────────────────────── -->
+    <section class="form-section">
+      <h2 class="section-title">3. Temperature Preference</h2>
+      <app-temperature-dial
+        [temperatureCelsius]="beverageService.targetTemperatureCelsius()"
+        (temperatureCelsiusChange)="onTemperatureChanged($event)"
+      />
+      <p class="disclaimer">Note: actual delivery temperature may vary by ±26–42°C. We try our best.</p>
+    </section>
+
+    <!-- ── STEP 4: Special notes ─────────────────────────────────────────── -->
+    <section class="form-section">
+      <h2 class="section-title">4. Special Instructions</h2>
+      <textarea
+        formControlName="specialNotes"
+        class="text-input notes-input"
+        rows="3"
+        placeholder="Oat milk on the left side, triple shot poured at a 37° angle..."
+      ></textarea>
+      <p class="disclaimer">⚠️ Notes reset if you change your ingredients. We call this a "feature".</p>
+    </section>
+
+    <!-- ── Complexity meter — deferred until viewport ──────────────────── -->
+    <section class="form-section">
+      <h2 class="section-title">5. Complexity Analysis</h2>
+
+      @defer (on viewport) {
+        <app-complexity-meter [complexityScore]="beverageService.complexityScore()" />
+      } @loading (minimum 1500ms) {
+        <div class="defer-loading">
+          <span class="spinner">⏳</span> Calculating your beverage's existential weight...
+        </div>
+      } @placeholder {
+        <div class="defer-placeholder">Scroll down to reveal your complexity score...</div>
+      }
+    </section>
+
+    <!-- ── @switch: changes message based on order attempt count ─────────── -->
+    <div class="attempt-message">
+      @let attemptCount = beverageService.orderAttemptCount();
+      @switch (attemptCount) {
+        @case (0) {
+          <p>Ready to place your perfectly crafted order?</p>
+        }
+        @case (1) {
+          <p>Are you sure? Like, <em>really</em> sure?</p>
+        }
+        @case (2) {
+          <p>Third time's a charm. (It is not.)</p>
+        }
+        @default {
+          <p>Attempt #{{ attemptCount }}. We admire your persistence. And your poor choices.</p>
+        }
+      }
+    </div>
+
+    <!-- ── Submit button — RunAway directive makes it flee the cursor ──── -->
+    <div class="submit-row">
+      @if (beverageService.isOrderable()) {
+        <button
+          type="submit"
+          class="btn-order"
+          appRunAway
+          [disabled]="beverageOrderForm.invalid"
+        >
+          Place Order ☕
+        </button>
+      } @else {
+        <div class="not-orderable-hint">
+          Select at least 3 ingredients to unlock the order button.
+          (The button is shy anyway.)
+        </div>
+      }
+    </div>
+
+  </form>
+</div>

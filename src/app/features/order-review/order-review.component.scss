@@ -1,0 +1,77 @@
+.review-page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.review-header {
+  text-align: center;
+  margin-bottom: 2rem;
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 800;
+  }
+
+  p {
+    color: var(--muted);
+  }
+}
+
+.action-row {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn-secondary {
+  padding: 0.75rem 1.25rem;
+  background: transparent;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-family: inherit;
+
+  &:hover {
+    border-color: var(--ink);
+  }
+}
+
+.btn-confirm {
+  padding: 0.75rem 2rem;
+  background: var(--accent2);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.15s ease-out;
+
+  &:hover {
+    background: #144d22;
+  }
+}
+
+.review-disclaimer {
+  margin-top: 1.5rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-style: italic;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+.no-order {
+  text-align: center;
+  padding: 3rem;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}

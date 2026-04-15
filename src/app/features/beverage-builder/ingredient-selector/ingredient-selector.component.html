@@ -1,0 +1,28 @@
+<div
+  class="ingredient-card"
+  [class.selected]="isCurrentlySelected()"
+  appJitter
+  (click)="onCardClick()"
+>
+  <span class="ingredient-emoji">{{ ingredient().emoji }}</span>
+  <div class="ingredient-details">
+    <!-- ChaosNamePipe (impure) — name flickers every change detection cycle -->
+    <span class="ingredient-name">{{ ingredient().name | chaosName }}</span>
+    <span class="ingredient-category">{{ ingredient().category }}</span>
+  </div>
+
+  @if (isCurrentlySelected()) {
+    <button
+      class="remove-btn"
+      appDecoyClick
+      (decoyActionCompleted)="onDecoyRemoveCompleted($event)"
+      title="Remove"
+    >
+      ✕
+    </button>
+  }
+
+  @if (decoyMessage()) {
+    <div class="decoy-toast">{{ decoyMessage() }}</div>
+  }
+</div>

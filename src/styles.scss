@@ -1,0 +1,70 @@
+/* ── CSS custom properties ─────────────────────────────────────────────────── */
+:root {
+  --ink:     #0f0e0d;
+  --paper:   #f5f2eb;
+  --cream:   #ede9df;
+  --accent:  #d4380d;
+  --accent2: #1a5c2a;
+  --gold:    #b8860b;
+  --muted:   #7a7068;
+  --border:  rgba(15, 14, 13, 0.14);
+}
+
+/* ── Reset ─────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.2;
+}
+
+p { margin-bottom: 0.75rem; }
+p:last-child { margin-bottom: 0; }
+
+button { font-family: inherit; }
+
+/* ── App nav bar ────────────────────────────────────────────────────────────── */
+.app-nav {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.75rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 3px solid var(--accent);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.app-nav-brand {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: white;
+  text-decoration: none;
+}
+
+.app-nav-tagline {
+  font-size: 0.78rem;
+  color: rgba(245, 242, 235, 0.5);
+  font-style: italic;
+}
+
+/* ── Utility ─────────────────────────────────────────────────────────────────── */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border-width: 0;
+}

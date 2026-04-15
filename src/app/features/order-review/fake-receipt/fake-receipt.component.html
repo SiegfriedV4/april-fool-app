@@ -1,0 +1,54 @@
+<div class="receipt-card">
+  <div class="receipt-header">
+    <span class="receipt-icon">🧾</span>
+    <div>
+      <h3 class="receipt-title">Your Order Summary</h3>
+      <p class="receipt-subtitle">Please review carefully. (It won't help.)</p>
+    </div>
+  </div>
+
+  <div class="receipt-body">
+    <div class="receipt-row">
+      <span class="receipt-key">Beverage Name</span>
+      <span class="receipt-value">{{ beverageOrder().name }}</span>
+    </div>
+
+    <!-- Temperature shown is a lie — computed in OrderService -->
+    <div class="receipt-row">
+      <span class="receipt-key">Temperature</span>
+      <span class="receipt-value">
+        {{ orderService.receiptTemperatureCelsius() }}°C
+        <span class="receipt-note">(give or take)</span>
+      </span>
+    </div>
+
+    <div class="receipt-row">
+      <span class="receipt-key">Ingredients</span>
+      <div class="receipt-ingredients">
+        <!-- ShuffleIngredientPipe: pure pipe reorders on each render -->
+        @for (ingredient of beverageOrder().ingredients | shuffleIngredient; track ingredient.id) {
+          <span class="receipt-ingredient">{{ ingredient.emoji }} {{ ingredient.name }}</span>
+        } @empty {
+          <span class="receipt-note">None. You ordered nothing.</span>
+        }
+      </div>
+    </div>
+
+    @if (beverageOrder().specialNotes) {
+      <div class="receipt-row">
+        <span class="receipt-key">Special Notes</span>
+        <span class="receipt-value notes">{{ beverageOrder().specialNotes }}</span>
+      </div>
+    }
+
+    <div class="receipt-row">
+      <span class="receipt-key">Placed At</span>
+      <span class="receipt-value">{{ beverageOrder().placedAt | date:'HH:mm:ss' }}</span>
+    </div>
+  </div>
+
+  <!-- ng-content: project progress bar or action buttons from the parent -->
+  <div class="receipt-footer" #footerSlot>
+    <ng-content />
+  </div>
+</div>

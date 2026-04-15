@@ -1,0 +1,8 @@
+<div class="complexity-meter">
+  <div class="meter-icon">☕</div>
+  <div class="meter-info">
+    <div class="meter-label">Complexity Score</div>
+    <div class="meter-score">{{ complexityScore() | number:'1.0-0' }}</div>
+    <div class="meter-description">{{ prankService.describeComplexity(complexityScore()) }}</div>
+  </div>
+</div>

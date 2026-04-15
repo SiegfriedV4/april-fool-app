@@ -1,0 +1,36 @@
+<div class="review-page">
+  <header class="review-header">
+    <h1>Review Your Order</h1>
+    <p>Almost there. Please check everything is correct. (It won't be.)</p>
+  </header>
+
+  @if (orderService.lastSubmittedOrder(); as currentOrder) {
+    <app-fake-receipt [beverageOrder]="currentOrder">
+      <!-- Content projected into ng-content of FakeReceiptComponent -->
+      @if (isConfirming()) {
+        <app-progress-bar />
+      } @else {
+        <div class="action-row">
+          <button class="btn-secondary" (click)="onGoBack()">
+            ← Actually, let me change something
+          </button>
+          <!-- RunAway directive on the confirm button -->
+          <button class="btn-confirm" appRunAway (click)="onConfirmOrder()">
+            Confirm Order ✓
+          </button>
+        </div>
+      }
+    </app-fake-receipt>
+
+    <div class="review-disclaimer">
+      <p>⚠️ By confirming, you agree that the order shown may not reflect what was selected,
+         the temperature is a suggestion, and "delivered" is a legally ambiguous term.</p>
+    </div>
+  } @else {
+    <!-- No order in state — redirect the user back -->
+    <div class="no-order">
+      <p>Hmm. We lost your order. Please start again.</p>
+      <button class="btn-secondary" (click)="onGoBack()">← Go back</button>
+    </div>
+  }
+</div>

@@ -1,0 +1,21 @@
+<div class="progress-wrapper">
+  <div class="progress-label">
+    <span>Processing your order...</span>
+    <span class="progress-percent">{{ prankService.progressBarLabel() }}</span>
+  </div>
+  <div class="progress-track">
+    <div
+      class="progress-fill"
+      [style.width.%]="prankService.progressBarPercentage()"
+    ></div>
+  </div>
+  <p class="progress-note">
+    @if (prankService.progressBarPercentage() >= 99) {
+      Hmm. Something came up. Recalibrating...
+    } @else if (prankService.progressBarPercentage() >= 90) {
+      So close. Genuinely. Trust us.
+    } @else {
+      Please do not close this tab. (You can. Nothing will happen.)
+    }
+  </p>
+</div>

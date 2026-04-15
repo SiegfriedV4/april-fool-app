@@ -1,0 +1,40 @@
+<div class="confirmation-page">
+
+  <div class="confetti-icon">☕</div>
+
+  <h1 class="confirmation-title">Order Confirmed!</h1>
+  <p class="confirmation-subtitle">
+    Your <strong>{{ orderService.wrongBeverageNameForConfirmation() }}</strong>
+    is being prepared.
+  </p>
+
+  <div class="wrong-order-disclaimer">
+    <p>🤔 That's... not what you ordered? Weird.</p>
+    <p>Our system may have experienced some creativity.</p>
+  </div>
+
+  <!-- ProgressBarComponent — still running, still never reaching 100% -->
+  <div class="progress-section">
+    <app-progress-bar />
+  </div>
+
+  <!-- Countdown that keeps resetting -->
+  <div class="countdown-section">
+    <p class="countdown-label">Estimated wait time:</p>
+    <div class="countdown-value">{{ countdownSeconds() }} seconds</div>
+    @if (countdownSeconds() <= 3) {
+      <p class="countdown-reset-hint">Almost ready...</p>
+    }
+  </div>
+
+  <!-- EscapeButton — runs away when you try to click it -->
+  <app-escape-button
+    buttonLabel="Order Again (please don't)"
+    (orderAgainClicked)="onOrderAgain()"
+  />
+
+  <p class="final-note">
+    Thank you for choosing BrewChaos. We value your patience.<br>
+    <em>We do not, however, value your beverage preferences.</em>
+  </p>
+</div>
